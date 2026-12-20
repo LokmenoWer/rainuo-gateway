@@ -1,0 +1,167 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: rainuo-postgres
+    restart: unless-stopped
+    command:
+      - postgres
+      - -c
+      - max_connections=200
+      - -c
+      - shared_buffers=256MB
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      POSTGRES_USER: ${PG_USER:-rainuo}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?PG_PASSWORD is required}
+      POSTGRES_DB: ${SUB2API_DB:-sub2api}
+      NEWAPI_DB: ${NEWAPI_DB:-newapi}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-dbs.sh:/docker-entrypoint-initdb.d/01-init-dbs.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-rainuo} -d ${SUB2API_DB:-sub2api}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    networks:
+      - rainuo_net
+
+  redis:
+    image: redis:8-alpine
+    container_name: rainuo-redis
+    restart: unless-stopped
+    command:
+      - sh
+      - -c
+      - exec redis-server --appendonly yes --appendfsync everysec --save 60 1 --requirepass "$$REDIS_PASSWORD"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    networks:
+      - rainuo_net
+
+  sub2api:
+    build:
+      context: ./build/sub2api
+      dockerfile: Dockerfile.sub2api
+    image: rainuo/sub2api:0.2.27-af6a5c3d0
+    container_name: rainuo-sub2api
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ulimits:
+      nofile:
+        soft: 100000
+        hard: 100000
+    ports:
+      - "127.0.0.1:${SUB2API_PORT:-8080}:8080"
+    volumes:
+      - sub2api_data:/app/data
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      DATA_DIR: /app/data
+      AUTO_SETUP: "true"
+      RUN_MODE: standard
+      SERVER_HOST: 0.0.0.0
+      SERVER_PORT: "8080"
+      SERVER_MODE: release
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_USER: ${PG_USER:-rainuo}
+      DATABASE_PASSWORD: ${PG_PASSWORD:?PG_PASSWORD is required}
+      DATABASE_DBNAME: ${SUB2API_DB:-sub2api}
+      DATABASE_SSLMODE: disable
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}
+      REDIS_DB: ${SUB2API_REDIS_DB:-0}
+      REDIS_ENABLE_TLS: "false"
+      ADMIN_EMAIL: ${SUB2API_ADMIN_EMAIL:?SUB2API_ADMIN_EMAIL is required}
+      ADMIN_PASSWORD: ${SUB2API_ADMIN_PASSWORD:?SUB2API_ADMIN_PASSWORD is required}
+      JWT_SECRET: ${SUB2API_JWT_SECRET:?SUB2API_JWT_SECRET is required}
+      TOTP_ENCRYPTION_KEY: ${SUB2API_TOTP_KEY:?SUB2API_TOTP_KEY is required}
+      SECURITY_URL_ALLOWLIST_ENABLED: "false"
+      SECURITY_URL_ALLOWLIST_ALLOW_PRIVATE_HOSTS: "true"
+      SECURITY_URL_ALLOWLIST_ALLOW_INSECURE_HTTP: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -T 5 -O /dev/null http://127.0.0.1:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+    networks:
+      - rainuo_net
+
+  new-api:
+    build:
+      context: ./build/newapi
+      dockerfile: Dockerfile.newapi
+    image: rainuo/new-api:rainuo
+    container_name: rainuo-gateway
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ulimits:
+      nofile:
+        soft: 100000
+        hard: 100000
+    ports:
+      - "127.0.0.1:${NEWAPI_PORT:-3000}:3000"
+    volumes:
+      - newapi_data:/data
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      GIN_MODE: release
+      PORT: "3000"
+      DEFAULT_LANGUAGE: zh-CN
+      SQL_DSN: "postgres://${PG_USER:-rainuo}:${PG_PASSWORD:?PG_PASSWORD is required}@postgres:5432/${NEWAPI_DB:-newapi}?sslmode=disable"
+      REDIS_CONN_STRING: "redis://:${REDIS_PASSWORD:?REDIS_PASSWORD is required}@redis:6379/${NEWAPI_REDIS_DB:-1}"
+      SESSION_SECRET: ${NEWAPI_SESSION_SECRET:?NEWAPI_SESSION_SECRET is required}
+      CRYPTO_SECRET: ${NEWAPI_CRYPTO_SECRET:?NEWAPI_CRYPTO_SECRET is required}
+      MEMORY_CACHE_ENABLED: "true"
+      SYNC_FREQUENCY: "10"
+      BATCH_UPDATE_ENABLED: "false"
+      SUB2API_ADMIN_URL: http://sub2api:8080
+      SUB2API_ADMIN_API_KEY: ${SUB2API_ADMIN_API_KEY:-}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1,172.16.0.0/12}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-true}
+      SESSION_COOKIE_TRUSTED_URL: ${SESSION_COOKIE_TRUSTED_URL:-https://example.com}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      sub2api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -T 5 -O /dev/null http://127.0.0.1:3000/api/setup || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+    networks:
+      - rainuo_net
+
+volumes:
+  postgres_data:
+  redis_data:
+  sub2api_data:
+  newapi_data:
+
+networks:
+  rainuo_net:
+    driver: bridge

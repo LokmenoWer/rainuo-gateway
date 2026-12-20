@@ -1,0 +1,118 @@
+{
+  "upstream_repo": "https://github.com/QuantumNous/new-api.git",
+  "remote_name": "newapi-upstream",
+  "subdir": "new-api",
+  "baseline_rainuo_commit": "392a980be0035c57055df63a14cf2162bc383845",
+  "watermarks": {
+    "core": {
+      "commit": "04dfcbb7128982d78b63a2ecb15f6d20c7305f44",
+      "ref": "v1.0.0-rc.52",
+      "synced_at": "2026-11-30T06:59:46+08:00"
+    },
+    "web": {
+      "commit": "579573ac74513736e83842b6ed243c261de16dd4",
+      "ref": "baseline",
+      "synced_at": "2026-11-11T19:57:42+08:00"
+    }
+  },
+  "scopes": {
+    "core": {
+      "watermark_layer": "core",
+      "description": "All files under new-api/ except web/ and .upstream-sync.json",
+      "include_prefixes": [
+        ""
+      ],
+      "exclude_prefixes": [
+        "web/"
+      ],
+      "exclude_exact": [
+        ".upstream-sync.json",
+        "VERSION"
+      ]
+    },
+    "web-admin": {
+      "watermark_layer": "web",
+      "description": "Admin console paths under new-api/web/, excluding Rainuo Mist & Prism brand/user-side paths",
+      "include_prefixes": [
+        "web/src/features/channels/",
+        "web/src/features/task-plugins/",
+        "web/src/features/system-settings/",
+        "web/src/features/users/",
+        "web/src/features/usage-logs/",
+        "web/src/features/models/",
+        "web/src/features/model-pricing/",
+        "web/src/features/redemption-codes/",
+        "web/src/features/redemptions/",
+        "web/src/features/topup-logs/",
+        "web/src/features/wallet/",
+        "web/src/features/system-info/",
+        "web/src/features/system-update/",
+        "web/src/features/performance-metrics/",
+        "web/src/features/subscriptions/",
+        "web/src/features/security/",
+        "web/src/routes/_authenticated/channels/",
+        "web/src/routes/_authenticated/task-plugins/",
+        "web/src/routes/_authenticated/system-settings/",
+        "web/src/routes/_authenticated/users/",
+        "web/src/routes/_authenticated/usage-logs/",
+        "web/src/routes/_authenticated/models/",
+        "web/src/routes/_authenticated/redemption-codes/",
+        "web/src/routes/_authenticated/wallet/",
+        "web/src/routes/_authenticated/system-info/",
+        "web/src/routes/_authenticated/subscriptions/",
+        "web/src/routes/_authenticated/security/"
+      ],
+      "exclude_prefixes": [
+        "web/src/features/home/",
+        "web/src/features/auth/",
+        "web/src/features/dashboard/",
+        "web/src/features/pricing/",
+        "web/src/features/pool/",
+        "web/src/features/affiliate/",
+        "web/src/features/agents/",
+        "web/src/features/about/",
+        "web/src/features/docs/",
+        "web/src/features/groups/",
+        "web/src/routes/_authenticated/groups/",
+        "web/src/routes/_authenticated/pool/",
+        "web/src/routes/_authenticated/affiliate/",
+        "web/src/routes/_authenticated/agents/"
+      ],
+      "exclude_exact": [
+        "web/src/styles/rainuo.css",
+        "web/src/styles/theme.css",
+        "web/src/features/system-settings/billing/affiliate-settings-section.tsx"
+      ]
+    },
+    "web-all": {
+      "watermark_layer": "web",
+      "description": "All files under new-api/web/ except Rainuo-only pool, docs, multi-level affiliate/agent features, and rainuo.css",
+      "include_prefixes": [
+        "web/"
+      ],
+      "exclude_prefixes": [
+        "web/src/features/pool/",
+        "web/src/features/affiliate/",
+        "web/src/features/agents/",
+        "web/src/features/docs/",
+        "web/src/features/groups/",
+        "web/src/routes/_authenticated/groups/",
+        "web/src/routes/_authenticated/pool/",
+        "web/src/routes/_authenticated/affiliate/",
+        "web/src/routes/_authenticated/agents/",
+        "web/src/routes/docs/"
+      ],
+      "exclude_exact": [
+        "web/src/styles/rainuo.css",
+        "web/src/features/system-settings/billing/affiliate-settings-section.tsx"
+      ]
+    },
+    "all": {
+      "description": "Combined core and web-all scopes",
+      "composite_of": [
+        "core",
+        "web-all"
+      ]
+    }
+  }
+}

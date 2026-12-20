@@ -1,0 +1,105 @@
+Rainuo Notices
+
+Rainuo (https://github.com/LokmenoWer/rainuo-gateway)
+Copyright (c) 2026 Rainuo contributors.
+
+This project is licensed under the GNU Affero General Public License v3.0.
+See LICENSE for the full project license terms.
+
+==== Modification Notice (AGPLv3 Sections 5(a) and 7(c)) ====
+
+This repository is a modified derivative work based on QuantumNous/new-api
+(https://github.com/QuantumNous/new-api), which itself builds upon One API
+(https://github.com/songquanpeng/one-api, MIT License).
+
+Modifications were made by Rainuo contributors between November 2026 and
+December 2026, primarily covering:
+
+- Unified deployment, operations, and upstream synchronization tooling
+  (deploy/, scripts/, docs/)
+- Frontend design system redesign (Mist & Prism / Lyber), account pool
+  management UI, and multi-level affiliate / enterprise partner views
+  (new-api/web/)
+- Native Sub2API channel integration (Type 59) with sticky session header
+  forwarding, cost reconciliation, and circuit breaker isolation
+- Subscription plans, group routing, and entitlement separation
+- Opt-in raw context recording (disabled by default, selective mode,
+  AES-256-GCM encryption at rest enabled by default), compliance checks,
+  conversation blacklist, and optional S3/R2/local payload offloading
+- AGPLv3 open-source notices and Corresponding Source links in the web UI
+
+To comply with AGPLv3 Section 13, operators running a modified version as a
+network service must provide remote users with access to the Corresponding
+Source of their running version.
+
+==== Upstream new-api Notices (Preserved Verbatim) ====
+
+new-api
+Copyright (c) QuantumNous and contributors.
+
+This project is licensed under the GNU Affero General Public License v3.0.
+See LICENSE and new-api/LICENSE for the full project license terms.
+
+---- Additional Terms under AGPLv3 Section 7 ----
+
+Pursuant to Section 7(b) of the GNU Affero General Public License version 3,
+the following reasonable legal notice and author attribution must be preserved
+by modified versions in the Appropriate Legal Notices and in any prominent
+about, legal, footer, or attribution location presented by the user interface:
+
+"Frontend design and development by New API contributors."
+
+Modified versions that present a user interface must also preserve a visible
+link to the original project in a prominent about, legal, footer, or
+attribution location:
+
+https://github.com/QuantumNous/new-api
+
+Modified versions must not misrepresent the origin of the software and must
+mark their changes in accordance with AGPLv3 Section 7(c).
+
+---- Third-Party Notices ----
+
+This product includes third-party open source software. Copyright notices and
+license terms for direct third-party dependencies are listed in
+new-api/THIRD-PARTY-LICENSES.md.
+
+Apache-2.0 upstream NOTICE entries identified for direct dependencies are
+reproduced below. Preserve this file and new-api/NOTICE with Docker images,
+standalone binaries, frontend bundles, and Electron desktop installers
+distributed to users.
+
+---- Apache-2.0 Notices ----
+
+AWS SDK for Go
+Copyright 2015 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+Copyright 2014-2015 Stripe, Inc.
+
+smithy-go
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+otp
+Copyright (c) 2014, Paul Querna
+
+This product includes software developed by
+Paul Querna (http://paul.querna.org/).
+
+---- Electron / Chromium Notices ----
+
+Desktop distributions include Electron, which embeds Chromium, Node.js, V8,
+and other third-party components. Electron and Chromium third-party license
+notices must remain available with desktop installers and installed apps.
+
+==== Related Upstream & Companion Projects ====
+
+- One API (MIT License)
+  https://github.com/songquanpeng/one-api
+  Original foundation upon which new-api was built.
+
+- Sub2API (GNU Lesser General Public License v3.0)
+  Companion internal account-pool engine deployed alongside Rainuo Gateway as
+  a separate process. The unmodified upstream Sub2API checkout (/sub2api/) is
+  excluded from this repository; operators who distribute or combine Sub2API
+  must comply separately with LGPLv3 terms.
+
+==== End of Notices ====

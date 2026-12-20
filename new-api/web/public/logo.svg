@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="rn-bg" x1="48" y1="32" x2="464" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1922"/>
+      <stop offset="55%" stop-color="#0F2936"/>
+      <stop offset="100%" stop-color="#0A1E28"/>
+    </linearGradient>
+    <linearGradient id="rn-stroke" x1="64" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="rn-bar-1" x1="140" y1="128" x2="260" y2="384" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="rn-bar-2" x1="224" y1="128" x2="368" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#99F6E4"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="rn-bar-3" x1="276" y1="268" x2="388" y2="384" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="116" fill="url(#rn-bg)"/>
+  <rect x="26" y="26" width="460" height="460" rx="114" stroke="url(#rn-stroke)" stroke-width="4"/>
+  <!-- Left vertical-slanted stem of R / rain stream -->
+  <path d="M168 136C174 124 186 118 200 118H234C246 118 254 128 249 140L179 374C174 386 162 394 148 394H118C106 394 98 384 102 372L168 136Z" fill="url(#rn-bar-1)"/>
+  <!-- Upper prism loop of R -->
+  <path d="M262 118H348C388 118 414 150 403 190L393 226C382 264 346 286 304 286H228L250 212H304C319 212 331 203 335 189L338 179C341 166 332 156 318 156H251L262 118Z" fill="url(#rn-bar-2)"/>
+  <!-- Lower refraction leg -->
+  <path d="M268 278H334L394 370C402 382 394 394 379 394H328C316 394 305 388 299 378L246 294C241 286 247 278 268 278Z" fill="url(#rn-bar-3)"/>
+  <!-- Luminous raindrop node -->
+  <circle cx="384" cy="118" r="18" fill="#99F6E4" fill-opacity="0.9"/>
+</svg>

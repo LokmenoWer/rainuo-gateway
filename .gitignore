@@ -1,0 +1,49 @@
+# Local runtime state, secrets, credentials, databases, and logs
+/runtime/
+*.env
+!.env.example
+*.log
+*.pid
+
+# Compiled binaries and downloaded release archives (>100MB)
+/bin/
+/downloads/
+/deploy/build/
+
+# Unmodified upstream account-pool checkout
+/sub2api/
+
+# Frontend & build artifacts
+**/node_modules/
+new-api/web/dist/
+new-api/web/dist-ssr/
+new-api/web/.rsbuild/
+new-api/web/.tanstack/
+new-api/web/src/i18n/locales/_reports/
+new-api/web/src/i18n/locales/_extras/
+new-api/electron/node_modules/
+new-api/electron/dist/
+
+# Go & local caches
+new-api/.gocache/
+new-api/.gocache-temp/
+new-api/.gomodcache/
+new-api/.gopath/
+new-api/.cache/
+new-api/tiktoken_cache/
+new-api/logs/
+new-api/data/
+new-api/upload/
+new-api/new-api
+new-api/one-api
+new-api/*.db
+new-api/*.db-*
+
+# OS & editor metadata
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/*
+!new-api/web/.vscode/extensions.json
+__pycache__/
+*.pyc

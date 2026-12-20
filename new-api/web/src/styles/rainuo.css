@@ -1,0 +1,280 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+/* Rainuo Lyber Neo-Brutalist theme overlay (Warm Bone & Obsidian with Electric Gold). */
+
+:root {
+  --radius: 0.125rem;
+  --font-display:
+    'Archivo', 'Geist Variable', 'PingFang SC', 'Hiragino Sans GB',
+    'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+  --font-ui-sans:
+    'Archivo', 'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont,
+    'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei',
+    sans-serif;
+  --font-sans: var(--font-ui-sans);
+  --font-mono:
+    'IBM Plex Mono', 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  --background: #f8f8f5;
+  --foreground: #0b0b0a;
+  --card: #ffffff;
+  --card-foreground: #0b0b0a;
+  --popover: #ffffff;
+  --popover-foreground: #0b0b0a;
+  --primary: #0b0b0a;
+  --primary-foreground: #f8f8f5;
+  --secondary: #efefea;
+  --secondary-foreground: #0b0b0a;
+  --muted: #efefea;
+  --muted-foreground: #6e6e68;
+  --accent: #eaeae4;
+  --accent-foreground: #0b0b0a;
+  --destructive: oklch(0.52 0.2 25);
+  --border: #dfdfd9;
+  --input: #cfcfc8;
+  --ring: #0b0b0a;
+
+  --success: oklch(0.48 0.15 152);
+  --warning: oklch(0.5 0.14 68);
+  --info: var(--rainuo-accent);
+
+  --rainuo-accent: #b88900;
+  --rainuo-accent-muted: rgba(255, 215, 0, 0.18);
+  --lyber-accent: #ffd700;
+  --lyber-accent-hover: #ffe766;
+  --lyber-ink-on-accent: #0b0b0a;
+  --lyber-obsidian: #0b0b0a;
+  --lyber-obsidian-surface: #141412;
+  --lyber-rule-strong: #858580;
+  --lyber-flag-bg: #0b0b0a;
+  --lyber-flag-fg: #ffd700;
+
+  --chart-1: #d4a800;
+  --chart-2: #0b0b0a;
+  --chart-3: #52524c;
+  --chart-4: #858580;
+  --chart-5: #b8b8b0;
+
+  --overview-accent-1: var(--rainuo-accent);
+  --overview-accent-2: #0b0b0a;
+  --overview-accent-3: #52524c;
+
+  --sidebar: #f3f3ee;
+  --sidebar-foreground: #0b0b0a;
+  --sidebar-primary: #0b0b0a;
+  --sidebar-primary-foreground: #f8f8f5;
+  --sidebar-accent: #e8e8e2;
+  --sidebar-accent-foreground: #0b0b0a;
+  --sidebar-border: #dfdfd9;
+  --sidebar-ring: #0b0b0a;
+
+  --skeleton: #eaeae4;
+  --skeleton-base: var(--skeleton);
+  --skeleton-highlight: #f8f8f5;
+
+  --table-border: #dfdfd9;
+  --table-header-bg: #f3f3ee;
+  --table-header: #f3f3ee;
+  --table-row-hover: #efefea;
+  --table-header-hover: #eaeae4;
+  --table-row-selected: color-mix(in srgb, #ffd700 16%, #ffffff);
+}
+
+.dark {
+  --background: #0b0b0a;
+  --foreground: #f5f5f0;
+  --card: #141412;
+  --card-foreground: #f5f5f0;
+  --popover: #161614;
+  --popover-foreground: #f5f5f0;
+  --primary: #ffd700;
+  --primary-foreground: #0b0b0a;
+  --secondary: #1d1d1a;
+  --secondary-foreground: #f5f5f0;
+  --muted: #1d1d1a;
+  --muted-foreground: #8a8a82;
+  --accent: #1f1f1c;
+  --accent-foreground: #f5f5f0;
+  --destructive: oklch(0.68 0.18 25);
+  --border: #282824;
+  --input: #34342f;
+  --ring: #ffd700;
+
+  --success: oklch(0.72 0.15 152);
+  --warning: oklch(0.76 0.14 75);
+  --info: var(--rainuo-accent);
+
+  --rainuo-accent: #ffd700;
+  --rainuo-accent-muted: rgba(255, 215, 0, 0.14);
+  --lyber-accent: #ffd700;
+  --lyber-accent-hover: #ffe766;
+  --lyber-ink-on-accent: #0b0b0a;
+  --lyber-obsidian: #0b0b0a;
+  --lyber-obsidian-surface: #141412;
+  --lyber-rule-strong: #4a4a44;
+  --lyber-flag-bg: #ffd700;
+  --lyber-flag-fg: #0b0b0a;
+
+  --chart-1: #ffd700;
+  --chart-2: #f5f5f0;
+  --chart-3: #a3a39b;
+  --chart-4: #6b6b63;
+  --chart-5: #3a3a35;
+
+  --overview-accent-1: var(--rainuo-accent);
+  --overview-accent-2: #f5f5f0;
+  --overview-accent-3: #a3a39b;
+
+  --sidebar: #0e0e0c;
+  --sidebar-foreground: #f5f5f0;
+  --sidebar-primary: #ffd700;
+  --sidebar-primary-foreground: #0b0b0a;
+  --sidebar-accent: #1a1a17;
+  --sidebar-accent-foreground: #f5f5f0;
+  --sidebar-border: #282824;
+  --sidebar-ring: #ffd700;
+
+  --skeleton: #1d1d1a;
+  --skeleton-base: var(--skeleton);
+  --skeleton-highlight: #282824;
+
+  --table-border: #282824;
+  --table-header-bg: #11110f;
+  --table-header: #11110f;
+  --table-row-hover: #1a1a17;
+  --table-header-hover: #1f1f1c;
+  --table-row-selected: color-mix(in srgb, #ffd700 14%, #141412);
+}
+
+/* Subtle paper grain overlay matching the Lyber Neo-Brutalist surface texture. */
+body::before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.dark body::before {
+  opacity: 0.032;
+}
+
+/* Flat surfaces: zero shadow and zero hover lift on cards and tables. */
+html [data-slot='card'],
+html [data-slot='card']:not([data-card-hover='false']):hover,
+html [data-slot='table-container'] {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Light shadow tier reserved for floating popovers, menus, and dialogs. */
+[data-slot='popover-content'],
+[data-slot='dropdown-menu-content'],
+[data-slot='select-content'],
+[data-slot='combobox-content'],
+[data-slot='command'],
+[data-slot='tooltip-content'],
+[data-slot='dialog-content'],
+[data-slot='alert-dialog-content'] {
+  box-shadow:
+    0 1px 2px 0 rgb(0 0 0 / 0.04),
+    0 8px 24px -4px rgb(0 0 0 / 0.08);
+}
+
+html.dark [data-slot='popover-content'],
+html.dark [data-slot='dropdown-menu-content'],
+html.dark [data-slot='select-content'],
+html.dark [data-slot='combobox-content'],
+html.dark [data-slot='command'],
+html.dark [data-slot='tooltip-content'],
+html.dark [data-slot='dialog-content'],
+html.dark [data-slot='alert-dialog-content'] {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.06),
+    0 12px 32px -4px rgb(0 0 0 / 0.55);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.font-mono,
+code,
+kbd,
+[data-slot='table-cell'] .tabular-nums {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.lyber-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.lyber-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 2px;
+  background-color: var(--lyber-flag-bg);
+  color: var(--lyber-flag-fg);
+  padding: 0.1875rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lyber-gold-card {
+  border-radius: var(--radius);
+  border: 1px solid rgb(11 11 10 / 0.2);
+  background-color: var(--lyber-accent);
+  color: var(--lyber-ink-on-accent);
+}
+
+.lyber-window {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background-color: var(--card);
+}
+
+.lyber-dot-grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) 14%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+.rainuo-dev-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 32px 32px;
+}

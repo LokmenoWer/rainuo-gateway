@@ -1,0 +1,89 @@
+/*
+Copyright (C) 2023-2026 QuantumNous
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+For commercial licensing, please contact support@quantumnous.com
+*/
+import { useTranslation } from 'react-i18next'
+
+import { DocsLink } from '@/components/docs-link'
+import { cn } from '@/lib/utils'
+
+import type { RankingPeriod } from '../types'
+
+const PERIODS: { id: RankingPeriod; labelKey: string }[] = [
+  { id: 'today', labelKey: 'Today' },
+  { id: 'week', labelKey: 'Week' },
+  { id: 'month', labelKey: 'Month' },
+  { id: 'year', labelKey: 'Year' },
+]
+
+type RankingsHeroProps = {
+  period: RankingPeriod
+  onPeriodChange: (period: RankingPeriod) => void
+}
+
+/**
+ * Hero strip for the rankings page: heading + period tabs.
+ */
+export function RankingsHero(props: RankingsHeroProps) {
+  const { t } = useTranslation()
+
+  return (
+    <section className='space-y-4 pt-4 sm:pt-6'>
+      <div className='flex items-center gap-2'>
+        <h1 className='text-[clamp(1.85rem,4.2vw,2.65rem)] leading-[1.12] font-bold tracking-tight'>
+          {t('Rankings')}
+        </h1>
+        <DocsLink section='models' />
+      </div>
+
+      {/* Underline tabs for period — clean and unobtrusive. */}
+      <div
+        role='tablist'
+        aria-label={t('Period')}
+        className='border-border/60 flex items-center gap-1 overflow-x-auto border-b'
+      >
+        {PERIODS.map((p) => {
+          const isActive = props.period === p.id
+          return (
+            <button
+              key={p.id}
+              role='tab'
+              type='button'
+              aria-selected={isActive}
+              onClick={() => props.onPeriodChange(p.id)}
+              className={cn(
+                'focus-visible:ring-ring/40 relative -mb-px shrink-0 rounded-t-md px-3.5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                isActive
+                  ? 'text-primary font-semibold'
+                  : 'text-muted-foreground hover:text-foreground'
+              )}
+            >
+              {t(p.labelKey)}
+              <span
+                aria-hidden='true'
+                className={cn(
+                  'bg-primary absolute inset-x-3 -bottom-px h-[2px] rounded-full transition-opacity',
+                  isActive ? 'opacity-100' : 'opacity-0'
+                )}
+              />
+            </button>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
