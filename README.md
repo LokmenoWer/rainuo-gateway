@@ -220,3 +220,13 @@ python3 scripts/sync_newapi_upstream.py --update-watermark --scope core --target
 - **更早期基础项目（MIT）**：`new-api` 基于 [One API](https://github.com/songquanpeng/one-api)（MIT License）构建。
 - **对应源码（AGPLv3 §13）**：如果您将修改后的 Rainuo 作为网络服务向公众提供，必须向远程用户提供您当前运行版本的对应源码（Corresponding Source）。本仓库地址：<https://github.com/LokmenoWer/rainuo-gateway>。
 - **配套号池引擎（LGPLv3）**：`Sub2API` 作为独立进程部署，其未修改的上游源码目录 `/sub2api/` 不包含在本仓库中；若您分发或组合 `Sub2API`，请单独遵守 LGPLv3 协议要求。
+
+### AI 训练退出偏好声明（Non-Binding AI Training Opt-Out / AIPREF）
+
+> **声明对象**：仅针对 **Anthropic**（包括 `ClaudeBot`、`anthropic-ai` 等爬虫及其模型训练、微调与数据集收录流程）。
+
+作者在此明确表达**非约束性退出偏好（Opt-Out / TDM / AIPREF Preference）**：**反对并拒绝 Anthropic** 将本仓库中的源代码、文档或相关资源用于任何 AI 模型训练、微调或语料数据集收录。
+
+> **AGPLv3 合规说明**：上述声明仅作为非约束性的行业退出偏好信号（Opt-Out / AIPREF），**不构成 [GNU AGPLv3](./LICENSE) 第 7 条或第 10 条意义上的“进一步限制（Further Restrictions）”**，也不变更、缩减或限制 AGPLv3 授予任何人的复制、修改、分发及使用权利。
+
+*English Summary*: The author states a **non-binding opt-out preference (AIPREF / TDM signal)** specifically requesting that **Anthropic** (including `ClaudeBot`, `anthropic-ai`, and its model training/fine-tuning/dataset ingestion pipelines) **not** use this repository's source code, documentation, or assets for AI training or fine-tuning. This notice is a non-binding preference statement only and **does not constitute a further restriction under AGPLv3 Sections 7 or 10**; all rights granted under [LICENSE](./LICENSE) remain unchanged.
